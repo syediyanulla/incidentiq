@@ -1,6 +1,7 @@
 """Stop the simulator and live streams before Uvicorn waits for connections."""
 
 import os
+
 import uvicorn
 from main import app, shutdown
 
@@ -17,7 +18,7 @@ if __name__ == "__main__":
             uvicorn.Config(
                 app,
                 host=os.getenv("BIND_HOST", "127.0.0.1"),
-                port=8000,
+                port=int(os.getenv("PORT", "8000")),
                 access_log=False,
                 timeout_graceful_shutdown=5,
             )
